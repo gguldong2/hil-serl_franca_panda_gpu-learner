@@ -56,7 +56,7 @@ gym-hil  0.1.14   f89b3e5556798c44ef95083d92b670afa89d110a
 
 ### `0009` — 배경 (Light Gray Studio)
 
-2026-12-21. 요구사항은 저장소 루트의 [`background_refactor_prompt.md`](../../background_refactor_prompt.md).
+2026-12-21. 요구사항은 [`refactory/261221/background_refactor_prompt.md`](../../refactory/261221/background_refactor_prompt.md), 결과 보고는 같은 폴더의 [`background_refactor_prompt_result.md`](../../refactory/261221/background_refactor_prompt_result.md).
 실제로 읽히는 MJCF 는 환경마다 장면 XML 하나 + 그 안의 `<include>` 하나다. 넷 다 같은 배경 블록을 갖고 있어 넷 다 고쳤다.
 
 | 환경 | 장면 XML (고침) | include (그대로) |
