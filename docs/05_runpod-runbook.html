@@ -1263,7 +1263,9 @@ git push                            <span class="c"># Username: gguldong2 · Pas
         <code>configs/train_config_ur5e_runpod.json</code> 은 올릴지 고른다 — 통계가 이 pod 에서 녹화한 시연 기준이라, 시연을 함께 옮기지 않는 곳에서는 맞지 않는다.</li>
     <li>토큰을 <code>git config credential.helper store</code> 로 저장하면 <code>~/.git-credentials</code> 에 평문으로 남는다 — 이 문서는 쓰지 않는다.</li>
     <li><strong>받아 온 코드에 패치(<code>docs/patches/</code>)가 늘었으면</strong> <code>bash scripts/server22/02_setup_project.sh</code> 를 한 번 다시 돌린다 — 이미 적용된 것은 건너뛰고 새 패치만 얹는다(2026-11-20 부터).
-        예: <code>gym-hil/0008</code>(UR5e 손목 카메라 몸체). 이 패치는 카메라 화면을 조금 바꾸므로, <strong>그 전에 녹화한 UR5e 시연과 섞지 않는다</strong> — 시연을 아직 안 모았으면 먼저 받아 두고 녹화한다.</li>
+        예: <code>gym-hil/0008</code>(UR5e 손목 카메라 몸체). 이 패치는 카메라 화면을 조금 바꾸므로, <strong>그 전에 녹화한 UR5e 시연과 섞지 않는다</strong> — 시연을 아직 안 모았으면 먼저 받아 두고 녹화한다.
+        <code>gym-hil/0009</code>(배경을 무늬 없는 밝은 회색으로, 2026-12-21)는 화면을 <strong>통째로</strong> 바꾼다 — 그 전에 녹화한 시연, 그 전에 학습한 체크포인트와 섞지 않는다.
+        시연을 이미 모았거나 학습 중인 pod 라면 그 실험을 끝낼 때까지 <code>git pull</code> 을 미루거나, 받은 뒤 시연부터 다시 녹화한다. 물리 · 조작 키는 그대로다(<a href="patches/README.md">docs/patches/README.md</a> 의 "0009 — 배경").</li>
   </ul>
 
   <h3>완전히 끝낼 때</h3>

@@ -327,6 +327,15 @@
     아래 순서대로 하면 된다. <strong>사람이 직접 하는 것은 3번(시연 녹화)과 6번(학습 중 개입)</strong>뿐이고
     나머지는 명령 한 줄씩이다. 각 단계의 자세한 내용은 아래 번호 절에 있다.
   </p>
+  <div class="note warn">
+    <span class="tag">배경이 바뀌었다 — 예전 시연은 예전 배경이다</span>
+    <p>
+      gym-hil 패치 <code>0009</code>(2026-12-21)부터 시뮬레이터 배경이 파란 바둑판에서 무늬 없는 밝은 회색으로 바뀌었다. 물리 · 조작 · 성공 판정은 그대로다.
+      저장소의 시연 43판(<code>data/panda_place_cube_demo</code>)과 이 문서에 적힌 학습 결과는 예전 배경에서 만든 것이라, 새 배경에서 학습하려면
+      <strong>3번(시연 녹화)부터 새로 한다</strong> — 예전 녹화 폴더(<code>data/place_demo_*</code>)는 다른 이름으로 옮겨 둔다(병합 명령의 <code>--glob</code> 이 집어 가지 않게).
+      전후 화면 · 예전 배경으로 되돌리는 법은 <a href="patches/README.md">docs/patches/README.md</a> 의 "0009 — 배경".
+    </p>
+  </div>
 
   <ol class="rail">
     <li class="done">

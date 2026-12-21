@@ -361,6 +361,16 @@ python scripts/update_dataset_stats.py --repo_id local/ur5e_place_cube_demo --ro
     GPU 의 오프라인 버퍼에 싣고, 그 뒤로는 손대지 않는다. 버퍼가 어디에 있는지는 <a href="03_scenario-online-offline-data-mixed.html#q4">03 문서 Q4</a>,
     실험 중 생기는 파일은 <a href="#files">07</a>.
   </p>
+  <div class="note warn">
+    <span class="tag">위 시연은 예전 배경(파란 바둑판)에서 녹화했다</span>
+    <p>
+      gym-hil 패치 <code>0009</code>(2026-12-21)부터 시뮬레이터 배경이 무늬 없는 밝은 회색이다. 물리 · 조작은 그대로지만 카메라 화면이 통째로 달라져,
+      위 29판을 그대로 쓰면 예전 배경의 시연과 새 배경의 온라인 데이터가 섞인다. <strong>새 배경에서는 시연을 다시 녹화한다</strong> —
+      예전 녹화 폴더(<code>data/ur5e_place_cube_demo_01</code>~<code>_04</code> 와 병합본)를 다른 이름으로 옮겨 둔 뒤 아래 "시연 추가" 의 명령으로 새로 모은다
+      (병합 명령의 <code>--glob</code> 이 예전 것까지 집어 가지 않게). 예전 배경으로 계속하려면 <code>0009</code> 를 뺀다 —
+      전후 화면 · 되돌리는 법은 <a href="patches/README.md">docs/patches/README.md</a> 의 "0009 — 배경".
+    </p>
+  </div>
   <div class="note">
     <span class="tag">시연을 더 넣고 싶다면 — 실험을 만들기 전에만</span>
     <p>

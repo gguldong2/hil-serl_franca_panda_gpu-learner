@@ -1,0 +1,129 @@
+diff --git a/gym_hil/assets/arrange_boxes_scene.xml b/gym_hil/assets/arrange_boxes_scene.xml
+index fc4f6f5..720da2b 100644
+--- a/gym_hil/assets/arrange_boxes_scene.xml
++++ b/gym_hil/assets/arrange_boxes_scene.xml
+@@ -11,16 +11,22 @@
+       <quality offsamples="8"/>
+     </visual>
+     <asset>
+-      <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="32" height="512"/>
+-      <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+-      <!-- <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0 0 0" rgb2="0 0 0"/> -->
+-      <material name="grid" texture="grid" texrepeat="2 2" texuniform="true" reflectance="0"/>
++      <!-- Light Gray Studio 배경. 바닥의 바둑판 텍스처를 없애고, 하늘과 바닥을 같은 밝은 회색으로 맞춘다.
++           하늘: 위 · 옆 · 아래 모두 0.75 단색(builtin="flat").
++           바닥: 텍스처 없는 무광 재질. 화면에 찍히는 밝기 = rgba x (emission + 헤드라이트 ambient 0.5 + 조명 diffuse).
++                 조명이 닿지 않는 먼 바닥 = 0.15 x (4.33 + 0.5 + 0.17) = 0.75 -> 하늘색과 같아 지평선이 보이지 않는다.
++                 조명에 반응하는 몫은 rgba 0.15 뿐이라, 조명 두 개(diffuse 1.0 · 0.8)를 그대로 두고도 하얗게 날아가지 않고
++                 로봇 · 블록 그림자가 남는다(조명 받은 곳 0.87~0.98, 그림자 0.82 안팎).
++                 specular · shininess 0 = 번들거림 없음, reflectance 0 = 반사 없음.
++           렌더 전용이다 - 바닥 geom(크기 · 충돌 · 마찰)과 조명 · 카메라는 그대로다. -->
++      <texture type="skybox" builtin="flat" rgb1=".75 .75 .75" rgb2=".75 .75 .75" width="32" height="512"/>
++      <material name="floor_matte" rgba=".15 .15 .15 1" emission="4.33" specular="0" shininess="0" reflectance="0"/>
+     </asset>
+     <worldbody>
+       <camera name="front" pos="1.3 0.0 0.7" quat="0.5963678 0.3799282 0.3799282 0.5963678" fovy="45"/>
+       <light pos="0 0 3" dir="0 0 -1" diffuse="1 1 1" specular=".3 .3 .3"/>
+       <light pos="0 -.5 .4" mode="targetbodycom" target="block1" diffuse=".8 .8 .8" specular=".3 .3 .3"/>
+-      <geom name="floor" size="3 3 0.01" type="plane" material="grid"/>
++      <geom name="floor" size="3 3 0.01" type="plane" material="floor_matte"/>
+       <body name="block1" pos="0.3 -.3 .02">
+         <freejoint name="block1"/>
+         <geom name="block1" type="box" size=".02 .02 .02" mass="0.1" rgba="1.0 .0 .0 1"/>
+diff --git a/gym_hil/assets/place_cube_scene.xml b/gym_hil/assets/place_cube_scene.xml
+index b13c86a..e90806e 100644
+--- a/gym_hil/assets/place_cube_scene.xml
++++ b/gym_hil/assets/place_cube_scene.xml
+@@ -12,16 +12,23 @@
+     </visual>
+ 
+     <asset>
+-      <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="32" height="512"/>
+-      <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+-      <material name="grid" texture="grid" texrepeat="2 2" texuniform="true" reflectance="0"/>
++      <!-- Light Gray Studio 배경. 바닥의 바둑판 텍스처를 없애고, 하늘과 바닥을 같은 밝은 회색으로 맞춘다.
++           하늘: 위 · 옆 · 아래 모두 0.75 단색(builtin="flat").
++           바닥: 텍스처 없는 무광 재질. 화면에 찍히는 밝기 = rgba x (emission + 헤드라이트 ambient 0.5 + 조명 diffuse).
++                 조명이 닿지 않는 먼 바닥 = 0.15 x (4.33 + 0.5 + 0.17) = 0.75 -> 하늘색과 같아 지평선이 보이지 않는다.
++                 조명에 반응하는 몫은 rgba 0.15 뿐이라, 조명 두 개(diffuse 1.0 · 0.8)를 그대로 두고도 하얗게 날아가지 않고
++                 로봇 · 블록 그림자가 남는다(조명 받은 곳 0.87~0.98, 그림자 0.82 안팎).
++                 specular · shininess 0 = 번들거림 없음, reflectance 0 = 반사 없음.
++           렌더 전용이다 - 바닥 geom(크기 · 충돌 · 마찰)과 조명 · 카메라는 그대로다. -->
++      <texture type="skybox" builtin="flat" rgb1=".75 .75 .75" rgb2=".75 .75 .75" width="32" height="512"/>
++      <material name="floor_matte" rgba=".15 .15 .15 1" emission="4.33" specular="0" shininess="0" reflectance="0"/>
+     </asset>
+ 
+     <worldbody>
+       <camera name="front" pos="1.3 0.0 0.7" quat="0.5963678 0.3799282 0.3799282 0.5963678" fovy="45"/>
+       <light pos="0 0 3" dir="0 0 -1" diffuse="1 1 1" specular=".3 .3 .3"/>
+       <light pos="0 -.5 .4" mode="targetbodycom" target="block" diffuse=".8 .8 .8" specular=".3 .3 .3"/>
+-      <geom name="floor" size="3 3 0.01" type="plane" material="grid"/>
++      <geom name="floor" size="3 3 0.01" type="plane" material="floor_matte"/>
+ 
+       <!-- 옮길 블록. reset() 에서 위치를 매번 새로 뽑는다. -->
+       <body name="block" pos="0.35 0 .02">
+diff --git a/gym_hil/assets/place_cube_scene_ur5e.xml b/gym_hil/assets/place_cube_scene_ur5e.xml
+index dc4ef9c..7ff929c 100644
+--- a/gym_hil/assets/place_cube_scene_ur5e.xml
++++ b/gym_hil/assets/place_cube_scene_ur5e.xml
+@@ -12,16 +12,23 @@
+     </visual>
+ 
+     <asset>
+-      <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="32" height="512"/>
+-      <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+-      <material name="grid" texture="grid" texrepeat="2 2" texuniform="true" reflectance="0"/>
++      <!-- Light Gray Studio 배경. 바닥의 바둑판 텍스처를 없애고, 하늘과 바닥을 같은 밝은 회색으로 맞춘다.
++           하늘: 위 · 옆 · 아래 모두 0.75 단색(builtin="flat").
++           바닥: 텍스처 없는 무광 재질. 화면에 찍히는 밝기 = rgba x (emission + 헤드라이트 ambient 0.5 + 조명 diffuse).
++                 조명이 닿지 않는 먼 바닥 = 0.15 x (4.33 + 0.5 + 0.17) = 0.75 -> 하늘색과 같아 지평선이 보이지 않는다.
++                 조명에 반응하는 몫은 rgba 0.15 뿐이라, 조명 두 개(diffuse 1.0 · 0.8)를 그대로 두고도 하얗게 날아가지 않고
++                 로봇 · 블록 그림자가 남는다(조명 받은 곳 0.87~0.98, 그림자 0.82 안팎).
++                 specular · shininess 0 = 번들거림 없음, reflectance 0 = 반사 없음.
++           렌더 전용이다 - 바닥 geom(크기 · 충돌 · 마찰)과 조명 · 카메라는 그대로다. -->
++      <texture type="skybox" builtin="flat" rgb1=".75 .75 .75" rgb2=".75 .75 .75" width="32" height="512"/>
++      <material name="floor_matte" rgba=".15 .15 .15 1" emission="4.33" specular="0" shininess="0" reflectance="0"/>
+     </asset>
+ 
+     <worldbody>
+       <camera name="front" pos="1.3 0.0 0.7" quat="0.5963678 0.3799282 0.3799282 0.5963678" fovy="45"/>
+       <light pos="0 0 3" dir="0 0 -1" diffuse="1 1 1" specular=".3 .3 .3"/>
+       <light pos="0 -.5 .4" mode="targetbodycom" target="block" diffuse=".8 .8 .8" specular=".3 .3 .3"/>
+-      <geom name="floor" size="3 3 0.01" type="plane" material="grid"/>
++      <geom name="floor" size="3 3 0.01" type="plane" material="floor_matte"/>
+ 
+       <!-- 옮길 블록. reset() 에서 위치를 매번 새로 뽑는다. -->
+       <body name="block" pos="0.35 0 .02">
+diff --git a/gym_hil/assets/scene.xml b/gym_hil/assets/scene.xml
+index 6839ae9..db0bae2 100644
+--- a/gym_hil/assets/scene.xml
++++ b/gym_hil/assets/scene.xml
+@@ -12,17 +12,23 @@
+     </visual>
+ 
+     <asset>
+-      <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="32" height="512"/>
+-      <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+-      <!-- <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0 0 0" rgb2="0 0 0"/> -->
+-      <material name="grid" texture="grid" texrepeat="2 2" texuniform="true" reflectance="0"/>
++      <!-- Light Gray Studio 배경. 바닥의 바둑판 텍스처를 없애고, 하늘과 바닥을 같은 밝은 회색으로 맞춘다.
++           하늘: 위 · 옆 · 아래 모두 0.75 단색(builtin="flat").
++           바닥: 텍스처 없는 무광 재질. 화면에 찍히는 밝기 = rgba x (emission + 헤드라이트 ambient 0.5 + 조명 diffuse).
++                 조명이 닿지 않는 먼 바닥 = 0.15 x (4.33 + 0.5 + 0.17) = 0.75 -> 하늘색과 같아 지평선이 보이지 않는다.
++                 조명에 반응하는 몫은 rgba 0.15 뿐이라, 조명 두 개(diffuse 1.0 · 0.8)를 그대로 두고도 하얗게 날아가지 않고
++                 로봇 · 블록 그림자가 남는다(조명 받은 곳 0.87~0.98, 그림자 0.82 안팎).
++                 specular · shininess 0 = 번들거림 없음, reflectance 0 = 반사 없음.
++           렌더 전용이다 - 바닥 geom(크기 · 충돌 · 마찰)과 조명 · 카메라는 그대로다. -->
++      <texture type="skybox" builtin="flat" rgb1=".75 .75 .75" rgb2=".75 .75 .75" width="32" height="512"/>
++      <material name="floor_matte" rgba=".15 .15 .15 1" emission="4.33" specular="0" shininess="0" reflectance="0"/>
+     </asset>
+ 
+     <worldbody>
+       <camera name="front" pos="1.3 0.0 0.7" quat="0.5963678 0.3799282 0.3799282 0.5963678" fovy="45"/>
+       <light pos="0 0 3" dir="0 0 -1" diffuse="1 1 1" specular=".3 .3 .3"/>
+       <light pos="0 -.5 .4" mode="targetbodycom" target="block" diffuse=".8 .8 .8" specular=".3 .3 .3"/>
+-      <geom name="floor" size="3 3 0.01" type="plane" material="grid"/>
++      <geom name="floor" size="3 3 0.01" type="plane" material="floor_matte"/>
+       <body name="block" pos="0.5 0 .02">
+         <freejoint name="block"/>
+         <geom name="block" type="box" size=".02 .02 .02" mass="0.1" rgba=".6 .3 .6 1"/>

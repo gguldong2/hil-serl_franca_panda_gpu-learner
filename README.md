@@ -18,6 +18,11 @@ MuJoCo 시뮬레이션과 **NVIDIA GPU 서버(Ubuntu 22.04 컨테이너)** 에�
 개입은 초반에 집중했고(~1,200판까지 6~12%), 그 뒤로는 거의 0% 로 두었는데도
 계속 좋아졌다. 왜 그렇게 되는지는 [`docs/02_place-cube-hil-serl-QA.html`](docs/02_place-cube-hil-serl-QA.html) 에 정리했다.
 
+> **배경이 바뀌었다 (gym-hil 패치 `0009`, 2026-12-21).** 시뮬레이터의 파란 바둑판 바닥 · 파란 하늘이 무늬 없는 밝은 회색(Light Gray Studio)이 됐다.
+> 물리는 비트 단위로 같지만 카메라 화면은 통째로 달라졌다. 위 결과 · 저장소의 시연 43판(`data/panda_place_cube_demo`) · 샘플 정책(`outputs/releases/`)은
+> **예전 배경에서 만든 것**이다 — 샘플 정책은 같은 시드 20판에서 예전 배경 20/20 → 새 배경 17/20 으로 떨어진다. 새 배경에서는 시연을 다시 녹화해 학습한다.
+> 전후 화면 · 확인한 것 · 되돌리는 법 → [`docs/patches/README.md`](docs/patches/README.md#0009--배경-light-gray-studio)
+
 ```
 lerobot v0.6.1 (7e241bd6) · gym-hil 0.1.14 (f89b3e55) · MuJoCo 3.8.1
 torch 2.11.0+cu126 · Python 3.12 · NVIDIA 드라이버 535.183.06
@@ -40,7 +45,7 @@ bash scripts/server22/01_install_system.sh --with-vnc 2>&1 | tee outputs/server_
 # 3) (03_verify 의 GL_RENDERER 가 llvmpipe 일 때만) NVIDIA EGL 라이브러리 준비
 bash scripts/server22/05_nvidia_gl.sh 2>&1 | tee outputs/server_nvidia_gl.log
 
-# 4) 저장소(고정 커밋) + venv + torch + 패치 13개 + UR5e 메시(Menagerie 고정 커밋)
+# 4) 저장소(고정 커밋) + venv + torch + 패치 15개 + UR5e 메시(Menagerie 고정 커밋)
 #    torch 종류(cu126/cu128)는 GPU 를 보고 알아서 고른다. 고른 뒤 실제 GPU 계산까지
 #    해 보고, 안 되면 반대쪽으로 한 번 더 설치한다. 그래도 안 되면 멈춘다.
 bash scripts/server22/02_setup_project.sh 2>&1 | tee outputs/server_setup_project.log

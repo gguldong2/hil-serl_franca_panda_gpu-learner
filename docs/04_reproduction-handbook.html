@@ -895,7 +895,7 @@ CFG=configs/train_config_ur5e_32gb.json bash scripts/train.sh learner</code></pr
         <tr>
           <td class="k"><strong>L1</strong> 코드 · 버전</td>
           <td>같은 소스, 같은 패키지</td>
-          <td>lerobot v0.6.1 · gym-hil f89b3e55 · Menagerie cda5236f 고정 커밋, 패치 13개, torch 2.11.0, MuJoCo 3.8.1 <span class="st ok">확인됨</span></td>
+          <td>lerobot v0.6.1 · gym-hil f89b3e55 · Menagerie cda5236f 고정 커밋, 패치 15개(lerobot 6 · gym-hil 9), torch 2.11.0, MuJoCo 3.8.1 <span class="st ok">확인됨</span></td>
           <td>
             ① 나머지 pip 의존성은 설치하는 날 새로 정해진다. <code>requirements-lock</code> 은 설치 뒤 <em>기록만</em> 한다 <span class="st todo">할 일 T5</span><br>
             ② 비전 인코더 <code>lerobot/resnet10</code> 을 HF Hub 에서 버전 고정 없이 받는다 <span class="st todo">할 일 T6</span><br>
@@ -906,14 +906,16 @@ CFG=configs/train_config_ur5e_32gb.json bash scripts/train.sh learner</code></pr
         <tr>
           <td class="k"><strong>L2</strong> 시뮬레이터 동작</td>
           <td>같은 행동을 넣으면 같은 상태가 나온다</td>
-          <td>UR5e 전환 때 결정론 지문(행동열 → 상태 해시)으로 Panda 동작이 비트 단위로 같음을 확인 <span class="st ok">확인됨</span></td>
+          <td>UR5e 전환 때 결정론 지문(행동열 → 상태 해시)으로 Panda 동작이 비트 단위로 같음을 확인 <span class="st ok">확인됨</span><br>
+              배경을 밝은 회색으로 바꾼 gym-hil <code>0009</code> 도 장면 4개 모두 전후 대조 — <code>mjModel</code> 물리 필드 차이 0, <code>mj_step</code> 2,000번 · gym 환경 150스텝 비트 일치 <span class="st ok">확인됨 12-21</span></td>
           <td>그 지문 도구가 임시 폴더에 있다 사라졌다. 저장소에 넣고 기대값을 같이 둔다 <span class="st todo">할 일 T4</span>. 카메라 이미지는 GPU · 드라이버가 다르면 픽셀이 조금씩 달라서 지문에서 뺀다(같은 서버에서도 MSAA 때문에 흔들렸다)</td>
           <td>지문 스크립트 한 줄 — 새 서버의 해시가 기대값과 같은지</td>
         </tr>
         <tr>
           <td class="k"><strong>L3</strong> 학습 결과</td>
           <td>성공률 곡선</td>
-          <td>참고 런 <code>03_exp_b_assist</code> 의 곡선과 구간별 숫자(<a href="03_scenario-online-offline-data-mixed.html#q6">03 Q6</a>)</td>
+          <td>참고 런 <code>03_exp_b_assist</code> 의 곡선과 구간별 숫자(<a href="03_scenario-online-offline-data-mixed.html#q6">03 Q6</a>)<br>
+              이 참고 런과 저장소의 Panda 시연 43판은 <strong>예전 배경</strong>(파란 바둑판, gym-hil <code>0009</code> 전)에서 만든 것이다. 새 배경에서 그 샘플 정책은 같은 시드 20판 20/20 → 17/20 <span class="st ok">확인됨 12-21</span>. 새 배경에서의 참고 곡선은 아직 없다 <span class="st wait">실측 대기</span></td>
           <td>비트 단위 재현은 불가: actor 와 learner 가 비동기(가중치 50초마다), GPU 연산 비결정성, 사람 개입이 매번 다르다. 버퍼 크기가 다르면 학습 동작도 다르다(D3)</td>
           <td>"참고 곡선과 같은 범위인가" — 판정 기준은 따로 정한다</td>
         </tr>
@@ -1162,6 +1164,7 @@ ssh -L 8088:localhost:8088 root@&lt;POD_IP&gt; -p &lt;SSH_PORT&gt; -i ~/.ssh/id_
     <table>
       <thead><tr><th>날짜</th><th>바뀐 것</th></tr></thead>
       <tbody>
+        <tr><td class="k">2026-12-21</td><td><strong>시뮬레이터 배경을 Light Gray Studio 로</strong>(gym-hil 패치 <code>0009</code>) — 파란 바둑판 바닥 · 파란 하늘을 무늬 없는 밝은 회색으로. 장면 XML 4개의 하늘 텍스처 · 바닥 재질만 바꿨고 바닥 geom · 조명 · 카메라 · 로봇은 그대로라 물리는 비트 단위로 같다(§08 L2). 카메라 화면은 통째로 달라져, 그 전에 만든 시연(저장소의 Panda 43판 · 기준 서버의 UR5e 29판)과 체크포인트는 새 배경과 섞지 않는다 — 샘플 정책은 20/20 → 17/20(§08 L3). 패치는 15개(lerobot 6 · gym-hil 9)가 됐고 재현 점검 차이 0건. <code>02</code> 는 고치지 않아도 이미 설치된 곳에 새 패치만 얹는다(새 설치 · <code>0008</code> 까지 · 다시 실행 · 손댄 사본 네 경우 확인). 값의 근거 · 전후 화면 · 되돌리는 법은 <code>docs/patches/README.md</code> 의 "<code>0009</code> — 배경".</td></tr>
         <tr><td class="k">2026-11-06</td><td>처음 작성. T1 · T12 완료. 같은 날 문서 정리: 02 Q&amp;A 문서 Q12·Q13 의 <code>utd_ratio</code> 를 1 → 2 로 정정(추첨 횟수 두 배), 03 문서에 Q13(큐와 학습 시점) · Q14(버퍼 크기) · Q15(시연이 밀려나는가) 추가, 01 런북의 GPU 표 갱신.</td></tr>
         <tr><td class="k">2026-11-06</td><td>범위를 기술적 재현으로 좁혔다(운영 계획은 이 문서에서 다루지 않는다). §03 VRAM(실측 분해 · 설정별 필요량), §04 VRAM 말고 맞아야 하는 것, §05 점검 스크립트가 보는 것, §06 Ubuntu 24.04 판단을 추가. "그 외" VRAM 을 약 5 → 약 7 GiB 로 정정(36.2 − 29.3), 24 GB 권장을 15,000/25,000 → 10,000/20,000 으로. T13 ~ T15 추가.</td></tr>
         <tr><td class="k">2026-11-06</td><td>§07 에 "한눈에" 표 추가. §01 에 Docker 이미지에 무엇을 넣을지(①②③) 추가하고 D1 추천을 "시스템 층만 이미지" 로. learner 시간을 실측으로 고쳤다: 1스텝 계산 0.18초, 체크포인트 저장마다 learner 가 5~11분 멈춤(로그의 저장 405번 · actor 로그로 확인). T16 추가.</td></tr>
@@ -1198,7 +1201,7 @@ ssh -L 8088:localhost:8088 root@&lt;POD_IP&gt; -p &lt;SSH_PORT&gt; -i ~/.ssh/id_
 
 <footer>
   <p>
-    재현 핸드북 · hil-serl-mujoco-franka · 2026-11-06 작성 · 2026-11-18 갱신 ·
+    재현 핸드북 · hil-serl-mujoco-franka · 2026-11-06 작성 · 2026-12-21 갱신 ·
     LeRobot 0.6.1 / gym-hil 0.1.14 / MuJoCo 3.8.1 · 기준 A100 80GB · Ubuntu 22.04
   </p>
 </footer>
